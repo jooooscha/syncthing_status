@@ -89,6 +89,7 @@ fn write_config(content: &str) {
     let mut file = OpenOptions::new()
         .write(true)
         .create(true)
+        .truncate(true)
         .open(file_path)
         .unwrap();
 

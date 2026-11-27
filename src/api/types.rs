@@ -6,7 +6,7 @@ pub const DB_STATUS: &str = "/rest/db/status?folder=";
 pub type FolderId = String;
 pub type FolderLabel = String;
 
-#[derive(PartialEq, Serialize, Deserialize, PartialOrd, Eq, Ord, Debug, Copy, Clone)]
+#[derive(PartialEq, Serialize, Deserialize, PartialOrd, Eq, Ord, Debug, Copy, Clone, Default)]
 #[serde(rename_all = "kebab-case")]
 pub enum State {
     Error,
@@ -16,15 +16,10 @@ pub enum State {
     ScanWaiting,
     SyncWaiting,
     SyncPreparing,
+    #[default]
     Idle,
     #[serde(rename(deserialize = ""))]
     Paused,
-}
-
-impl Default for State {
-    fn default() -> Self {
-        Self::Idle
-    }
 }
 
 impl State {
